@@ -19,15 +19,19 @@ overhaul.
 
 | Version | Status | Notes |
 |---|---|---|
-| `1.9.0` | **Current** | Landings, airborne drops, the air-attack family, naval bombardment and the tactical cards now show the actual outcome, and a preview that falls back to the estimate says so. |
+| `2.0.0` | **Current** | Ships with an installer, and can share one game folder with the Extra Special Unit Traits mod. |
+| `1.9.0` | Previous | Landings, airborne drops, the air-attack family, naval bombardment and the tactical cards now show the actual outcome, and a preview that falls back to the estimate says so. |
 | `1.8.3-preview-mode-localization` | Previous | English / Chinese / German / Russian option names and native tooltips; verified against the registered Windows baseline. |
 
 Download the package from the [Releases page](https://github.com/misprit/uoc2-actual-outcome/releases).
-Each release contains a ZIP and a `SHA256SUMS.txt` file — please verify the
+Each release contains the package ZIP and a `.zip.sha256` checksum file; the ZIP
+itself also carries a `SHA256SUMS.txt` for its contents. Please verify the
 checksum before installing.
 
 > **This repository contains no game files.** It holds release packages and
 > installation instructions only. You need your own copy of the game.
+> The **package** does carry copies of the original files it replaces, so that
+> the uninstaller can put them back without touching Steam's verification.
 
 ---
 
@@ -88,6 +92,13 @@ itself still works.
   use your selected mode.
 - Other action paths are not guaranteed.
 
+**Sharing a game folder with another mod.** From 2.0.0 on, this mod and the
+*Extra Special Unit Traits* mod use the same neutral engine files: both can be
+installed into one game folder, the install order does not matter, and removing
+one of them does not break the other. When both are removed and no other mod is
+installed, the shared files return to the original and the game is the original
+game again.
+
 **L-key integration.** The game's existing "Hide Map Labels" action (default
 `L`) is retained. During eligible player action phases, each valid press also
 discards one random value and clears cached previews so you can look again.
@@ -100,68 +111,52 @@ and it is inactive during AI turns, history playback and deployment.
 
 > **Manual installation is required.** Subscribing on the Steam Workshop does
 > **not** install the mod, and unsubscribing does **not** undo a manual
-> install. Do not install this mod alongside other mods that overwrite the same
-> files without resolving the conflict first.
+> install. From 2.0.0 on, the package carries an installer, so you no longer
+> copy files by hand.
 
 1. **Exit the game completely.**
-2. In your Steam Library, right-click the game and choose
-   *Manage → Browse local files*. The folder that opens contains `uoc2.exe`,
-   `lib` and `_packages` at the same level. Do not open `lib` or `_packages`
-   yet.
-3. **Back up the eight original files** the mod replaces (paths relative to the
-   game root):
-
-   ```
-   lib/uoc2/state/game/combat.pyc
-   lib/uoc2/state/game/actions/combat.pyc
-   lib/uoc2/game_world/widget.pyc
-   lib/uoc2/state/proxy/game_proxy.pyc
-   lib/uoc2/common/scalables.pyc
-   lib/uoc2/main_screen/opt_ctrl.pyc
-   _packages/base/config/ui/yml/options_general.yml
-   _packages/base/config/tooltips.yml
-   ```
-
-   Steam's *Verify integrity of game files* restores them, so the replacement
-   is reversible. Verification may also overwrite other mods — back those up
-   first.
-4. **Extract the downloaded ZIP** into a separate temporary folder. It must
-   contain `lib`, `_packages`, `产品清单.json` and the README.
-5. **Copy only the extracted `lib` and `_packages` folders** into the game root
-   folder. When prompted, merge the folders and replace files with the same
-   names. Do not delete the original folders before copying.
-6. Launch the game and confirm that the preview mode selector appears to the
+2. **Extract the downloaded ZIP** into a separate temporary folder. It contains
+   `安装.bat` (install), `回退.bat` (undo) and `清理.bat` (uninstall), together
+   with the files and both installation guides.
+3. **Double-click `安装.bat`.** The installer finds the game folder in your
+   Steam library, checks that the game files are the ones this release was
+   built for (a learning copy, an older build or a file another mod changed is
+   refused and nothing is changed), backs up what it replaces, writes the files
+   of the mod and then verifies every file and reports the result.
+4. The installer writes to **two** places: the game root (`lib`, `_packages`)
+   and the user package folder `%LOCALAPPDATA%\.uoc2\_packages\actual_outcome\`.
+   It creates the second one if it is missing.
+5. Launch the game and confirm that the preview mode selector appears to the
    right of the **Language** option.
-7. Open a scenario you know, then compare a preview with the executed result
+6. Open a scenario you know, then compare a preview with the executed result
    for a supported engagement from a unit's actual position.
 
-The package contains a file manifest (`产品清单.json`) listing all 15 files:
-eight replacements and seven new files.
+The package contains a file manifest (`product-listing.json`) listing all
+**18 managed files**: seven replacements and eleven new files. Two more files
+(`actions/hq_combat.pyc` and `router_units.pyc`) are version-checked but never
+installed — they must stay in their original state.
 
 ### Upgrading
 
-Uninstall the old version **first**, including the files it added, then install
-the new one. Steam's file verification generally does **not** remove files
-that a mod added, so remove them yourself using the old manifest.
+Just run the new `安装.bat`. It recognises the files that earlier versions of
+this mod wrote and replaces them, restores the original base `tooltips.yml` and
+moves the four old localisation files of the 1.8.3 layout into the backup
+folder. You do **not** have to uninstall the old version first. If you
+subscribed to an older release on the Workshop, unsubscribe and subscribe
+again so Steam clears the old download folder.
 
-### Uninstalling
+### Undoing and uninstalling
 
-1. Exit the game.
-2. Restore the eight overwritten files from your backups, or use Steam's
-   *Verify integrity of game files*. If the game was updated since you made the
-   backups, prefer verification so that you get the current original files.
-3. After confirming that no other mod uses them, delete **only** these seven
-   added files:
-
-   ```
-   lib/uoc2/state/game/wysiwyg.pyc
-   lib/uoc2/state/game/preview_settings.pyc
-   lib/uoc2/state/game/preview_options.pyc
-   _packages/base/localization/eng/wysiwyg_preview.yml
-   _packages/base/localization/chi/wysiwyg_preview.yml
-   _packages/base/localization/ger/wysiwyg_preview.yml
-   _packages/base/localization/rus/wysiwyg_preview.yml
-   ```
+* `回退.bat` puts the game back into the state it was in **before** this
+  installation: replaced files return to the bytes that were there then (not
+  necessarily the original — if another mod had changed them, those come
+  back), moved files return to their place and files this installation created
+  are removed.
+* `清理.bat` **uninstalls this mod**: the original game files are restored
+  from the copies inside the package (so Steam's verification is not needed
+  and other mods are not overwritten) and the files this mod added are
+  removed. Files you changed yourself are kept and listed. When no other mod
+  is installed, the game returns to its original state afterwards.
 
 > **Never delete the entire `lib`, `_packages` or `base` directory.**
 
@@ -196,7 +191,9 @@ key. Switch to an English input and check whether other game hotkeys work.
 
 Validated against the registered Windows baseline for this version only.
 Compatibility with later game updates, other platforms, or other code mods that
-replace the same files is **not** guaranteed.
+replace the same files is **not** guaranteed. The *Extra Special Unit Traits*
+mod is a known-good combination: both mods are built on the same shared
+protocol and were verified together in one game folder.
 
 ---
 
@@ -216,9 +213,11 @@ under the MIT License — see [LICENSE](LICENSE).
 
 The mod **replaces and adds files inside the game's own installation
 directory**. Those game files remain the property of their respective
-copyright holders; this project does not redistribute the original game
-files. Please read [NOTICE.md](NOTICE.md) for the full attribution and
-disclaimer.
+copyright holders. From 2.0.0 on, the release package also carries copies of
+the original files it replaces, so that the uninstaller can put them back
+without Steam's verification; those copies remain the property of their
+copyright holders as well. Please read [NOTICE.md](NOTICE.md) for the full
+attribution and disclaimer.
 
 ---
 
@@ -243,11 +242,12 @@ disclaimer.
 
 ## 下载
 
-当前版本 **1.8.3-preview-mode-localization**，请前往
+当前版本 **2.0.0**，请前往
 [Releases 页面](https://github.com/misprit/uoc2-actual-outcome/releases) 下载。
-每个 release 包含 ZIP 与 `SHA256SUMS.txt`，安装前请自行校验。
+每个 release 包含 ZIP 与 `.zip.sha256`，ZIP 内另有 `SHA256SUMS.txt`，安装前请自行校验。
 
 > **本仓库不含任何游戏文件**，只提供发布包与安装说明；你需要自备游戏。
+> **发布包内**含有它所替换的原版文件副本，供卸载程序还原用。
 
 ## 三种预览，一个选项
 
@@ -278,6 +278,10 @@ disclaimer.
 **不包含**：移动落点的精确预览（移动悬停保留原版期望值，方便比较位置；实际移动后
 再按所选模式查看当前位置交战）；其他未列出的路径不作保证。**本 Mod 不是新战斗规则。**
 
+**可以和别的 Mod 一起装**：2.0.0 起，本 Mod 与《额外特种兵词条 mod》共用同一套引擎文件，
+可以装进同一个游戏目录，先装后装都一样，卸载其中一个不影响另一个；两个都卸载、且游戏里
+没有别的 Mod 时，游戏回到原版。
+
 **L 键联动**：原有隐藏地图标签功能（默认 `L`）保留，并在允许的玩家行动阶段联动
 消耗一个随机值、清除旧预览供重新查看。它不重置种子，不保证每次数字改变，
 且在 AI 回合、历史回放与部署阶段不生效。
@@ -287,11 +291,15 @@ disclaimer.
 订阅工坊**不等于安装**，取消订阅**不等于卸载**。详细步骤见上方英文说明与包内
 `README-Installmethod.txt`／`必看-中文安装说明.txt`：
 
-1. 退出游戏，备份说明中列出的八个原文件。
-2. 解压后**只**将 `lib` 和 `_packages` 合并复制到游戏根目录（`uoc2.exe` 所在层）。
-3. 启动游戏，在语言选项右侧选择预览模式。
+1. 完全退出游戏，把压缩包完整解压到单独的临时文件夹。
+2. 双击 **安装.bat**：它会自己找到 Steam 库里的游戏目录、核对游戏文件、备份并写入，
+   装完逐个文件核对并如实报告。
+3. 它写入两个位置：游戏根目录（`lib`、`_packages`）与用户包目录
+   `%LOCALAPPDATA%\.uoc2\_packages\actual_outcome\`。
+4. 启动游戏，在语言选项右侧选择预览模式。
 
-卸载须恢复八个覆盖文件，并按说明删除七个新增文件；**不要删除整个目录**。
+想反悔用 **回退.bat**（回到安装前的样子），彻底不要了用 **清理.bat**（卸载本 Mod）。
+从旧版本升级：直接运行新版 `安装.bat` 即可，不必先卸载。**不要删除整个目录**。
 
 ## 兼容性
 
@@ -305,8 +313,10 @@ disclaimer.
 ## 许可与致谢
 
 本仓库的文档与本项目原创源文件采用 MIT 许可（见 [LICENSE](LICENSE)）。本 Mod
-**替换并新增游戏安装目录内的文件**，这些游戏文件的所有权仍属各自权利人；本项目
-**不分发原版游戏文件**。完整署名与免责声明见 [NOTICE.md](NOTICE.md)。
+**替换并新增游戏安装目录内的文件**，这些游戏文件的所有权仍属各自权利人。2.0.0 的发布包
+内含它所替换的原版文件副本，供卸载程序还原用；这些副本的所有权同样属各自权利人。
+完整署名与免责声明见 [NOTICE.md](NOTICE.md)。
 
 *《Unity of Command II》由 **Chancellors Foundry** 开发、**Matrix Games** 发行。
 本项目为非官方粉丝修改，与两方无隶属、认可或支持关系。
+
