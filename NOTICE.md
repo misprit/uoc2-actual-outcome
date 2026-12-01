@@ -16,18 +16,24 @@ Please support the original game.
 ## What this repository does and does not contain
 
 This repository contains **only** release packages and documentation written
-for this project.
+for this project. It does **not** contain the original game files.
 
-It does **not** contain the original game files. The release packages contain:
+The release packages contain:
 
 * files **added** by this mod (its own helper modules and its own localisation
   and UI resource fragments), and
 * files **modified** by this mod, which are derived from the game files that
   the player already has installed.
 
-No file in a release package is byte-for-byte identical to an unmodified
-original game file. To use the mod you must own the game; the mod is applied
-to your own installation.
+**From 2.0.0 on, a release package also carries copies of the original game
+files it replaces** — the originals of the files the installer overwrites,
+inside the package's `restore/` and `vanilla/` folders. The installer needs
+them to put the game back without Steam's *Verify integrity of game files*,
+which would also overwrite the files of other mods. Those copies are the
+property of their respective copyright holders, exactly like the files they
+were taken from; they are included for the player's own installation only.
+To use the mod you must own the game; the mod is applied to your own
+installation.
 
 ## Third-party components
 
@@ -43,8 +49,14 @@ documentation in this repository are released under the MIT License; see
 
 ## Installation footprint
 
-Installing this mod **replaces eight original game files and adds seven new
-files** inside your game installation. Both operations are fully reversible:
-restore the eight originals (from your own backups or with Steam's *Verify
-integrity of game files*) and delete the seven added files. The full list is
-documented in the installation guide shipped with every release.
+Installing this mod **replaces seven original game files and adds eleven new
+files**, in two places: the game installation directory (`lib`, `_packages`)
+and the user package folder `%LOCALAPPDATA%\.uoc2\_packages\actual_outcome\`.
+The installer keeps a backup of what it replaces and restores it on request.
+
+Both operations are fully reversible: `回退.bat` / Undo puts the game back
+into the state it was in before the installation, and `清理.bat` / Cleanup
+uninstalls the mod and restores the original files from the copies inside the
+package. The full list is documented in the installation guide shipped with
+every release.
+
