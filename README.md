@@ -19,7 +19,8 @@ overhaul.
 
 | Version | Status | Notes |
 |---|---|---|
-| `2.0.0` | **Current** | Ships with an installer, and can share one game folder with the Extra Special Unit Traits mod. |
+| `2.1.0` | **Current** | Can share one game folder with the *Extra Special Unit Traits* mod and with *Undo Everything*; fixes preview/action mismatches found in a December audit. |
+| `2.0.0` | Previous | Ships with an installer, and can share one game folder with the Extra Special Unit Traits mod. |
 | `1.9.0` | Previous | Landings, airborne drops, the air-attack family, naval bombardment and the tactical cards now show the actual outcome, and a preview that falls back to the estimate says so. |
 | `1.8.3-preview-mode-localization` | Previous | English / Chinese / German / Russian option names and native tooltips; verified against the registered Windows baseline. |
 
@@ -98,6 +99,11 @@ installed into one game folder, the install order does not matter, and removing
 one of them does not break the other. When both are removed and no other mod is
 installed, the shared files return to the original and the game is the original
 game again.
+
+From 2.1.0 on, this mod can also be installed into the same game folder as
+*Undo Everything*. The two mods do not hide each other's undo hooks any more,
+so the install order does not matter; this combination was verified in one game
+folder with both mods installed.
 
 **L-key integration.** The game's existing "Hide Map Labels" action (default
 `L`) is retained. During eligible player action phases, each valid press also
@@ -193,7 +199,9 @@ Validated against the registered Windows baseline for this version only.
 Compatibility with later game updates, other platforms, or other code mods that
 replace the same files is **not** guaranteed. The *Extra Special Unit Traits*
 mod is a known-good combination: both mods are built on the same shared
-protocol and were verified together in one game folder.
+protocol and were verified together in one game folder. *Undo Everything* is a
+known-good combination from 2.1.0 on, verified with both mods in one game
+folder.
 
 ---
 
@@ -242,9 +250,11 @@ attribution and disclaimer.
 
 ## 下载
 
-当前版本 **2.0.0**，请前往
+当前版本 **2.1.0**，请前往
 [Releases 页面](https://github.com/misprit/uoc2-actual-outcome/releases) 下载。
 每个 release 包含 ZIP 与 `.zip.sha256`，ZIP 内另有 `SHA256SUMS.txt`，安装前请自行校验。
+
+2.1.0 相对 2.0.0：可以与《全可撤销》（Undo Everything）装进同一个游戏目录；并修复了若干会让预览与实际结算不一致的情况。
 
 > **本仓库不含任何游戏文件**，只提供发布包与安装说明；你需要自备游戏。
 > **发布包内**含有它所替换的原版文件副本，供卸载程序还原用。
@@ -280,7 +290,8 @@ attribution and disclaimer.
 
 **可以和别的 Mod 一起装**：2.0.0 起，本 Mod 与《额外特种兵词条 mod》共用同一套引擎文件，
 可以装进同一个游戏目录，先装后装都一样，卸载其中一个不影响另一个；两个都卸载、且游戏里
-没有别的 Mod 时，游戏回到原版。
+没有别的 Mod 时，游戏回到原版。2.1.0 起，本 Mod 也可以与《全可撤销》（Undo Everything）
+装进同一个游戏目录，两者不再互相遮蔽撤销钩子，先装后装都一样；该组合已在双 Mod 同装下实测。
 
 **L 键联动**：原有隐藏地图标签功能（默认 `L`）保留，并在允许的玩家行动阶段联动
 消耗一个随机值、清除旧预览供重新查看。它不重置种子，不保证每次数字改变，
